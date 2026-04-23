@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart Rhythm Monitor — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dash">
+    <div class="top-bar">
+      <span class="logo">CARDIAC MONITOR v2.1</span>
+      <span><span class="status-dot"></span><span class="status-label" id="live-time">LIVE · --:--</span></span>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-label">Heart rate</div>
+        <div class="metric-value green" id="m-bpm">72</div>
+        <div class="metric-sub">beats / min</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">HRV (RMSSD)</div>
+        <div class="metric-value" id="m-hrv">38.4</div>
+        <div class="metric-sub">milliseconds</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Rhythm</div>
+        <div class="metric-value" id="m-rhythm" style="font-size:18px;padding-top:4px">Normal</div>
+        <div class="metric-sub" id="m-conf">confidence 94%</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Battery</div>
+        <div class="metric-value" id="m-bat">87%</div>
+        <div class="metric-sub" id="m-sig">Signal: Excellent</div>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="card">
+        <div class="card-title">Live ECG trace</div>
+        <div class="ecg-label">Channel 1 · 250 Hz</div>
+        <div class="chart-wrap" style="height:140px">
+          <canvas id="ecgChart"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">BPM trend (24 h)</div>
+        <div class="chart-wrap" style="height:160px">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:1.25rem">
+      <div class="card-title">Upload history</div>
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Time (UTC)</th><th>BPM</th><th>HRV ms</th>
+            <th>Rhythm</th><th>Signal</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="hist-body"></tbody>
+      </table>
+    </div>
+
+    <div class="footer-row">
+      <span class="next-badge">Next upload in: <span id="countdown">59:47</span></span>
+      <button onclick="forceUpload()">Upload now</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
