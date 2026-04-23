@@ -1,0 +1,13 @@
+# Heart Rhythm Monitor — Python dependencies
+# Install with:  pip install -r requirements.txt
+
+requests>=2.31.0
+numpy>=1.26.0
+schedule>=1.2.1
+
+# Testing
+pytest>=8.0.0
+
+# Optional — real hardware drivers (uncomment as needed)
+# bleak>=0.21.1         # BLE wearables
+# pyserial>=3.5         # UART / USB-serial ECG modules
